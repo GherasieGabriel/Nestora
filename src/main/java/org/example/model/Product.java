@@ -12,6 +12,12 @@ public class Product {
     @Column(nullable=false)
     private String name;
     private String description;
+    @Column(length = 2000)
+    private String specifications;
+    private String supplier;
+    private String deliveryMethod;
+    @Column(length = 2048)
+    private String imageUrl;
     @Column(nullable = false)
     private BigDecimal price;
 
@@ -26,6 +32,13 @@ public class Product {
     public void setDescription(String description) {
         this.description = description;
     }
+
+    public void setSpecifications(String specifications) { this.specifications = specifications; }
+
+    public void setSupplier(String supplier) { this.supplier = supplier; }
+
+    public void setDeliveryMethod(String deliveryMethod) { this.deliveryMethod = deliveryMethod; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
 
     public void setPrice(BigDecimal price) {
         this.price = price;
@@ -56,6 +69,13 @@ public class Product {
     public String getDescription() {
         return description;
     }
+
+    public String getSpecifications() { return specifications; }
+
+    public String getSupplier() { return supplier; }
+
+    public String getDeliveryMethod() { return deliveryMethod; }
+    public String getImageUrl() { return imageUrl; }
 
     public BigDecimal getPrice() {
         return price;
