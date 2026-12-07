@@ -1,4 +1,4 @@
-import { mockAdmins } from '../data/mockData';
+import { mockAdmins } from "../data/mockData";
 
 export default function AdminsPage() {
   return (

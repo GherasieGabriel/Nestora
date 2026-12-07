@@ -35,6 +35,7 @@ public class UserController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
+
     @PostMapping
     public User createUser(@RequestBody User user) {
         return userService.createUser(user);

@@ -26,12 +26,19 @@ public class SecurityConfig {
         return http.csrf(csrf -> csrf.csrfTokenRepository(csrfRepository))
                 .cors(cors -> {})
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers("/api/admins/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.POST, "/api/products/**", "/api/categories/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.PUT, "/api/products/**", "/api/categories/**", "/api/orders/*/status").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/api/products/**", "/api/categories/**").hasRole("ADMIN")
-                        .anyRequest().permitAll())
+                        .requestMatchers("/api/auth/**").permitAll() // public for anyone , part of register/login
+                        .requestMatchers(HttpMethod.GET, "/api/products/**", "/api/categories/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/orders/my").hasRole("CUSTOMER")
+                        .requestMatchers(HttpMethod.POST, "/api/orders/checkout").hasRole("CUSTOMER")
+                        .requestMatchers(
+                                "/api/admins/**",
+                                "/api/users/**",
+                                "/api/orders/**",
+                                "/api/order-items/**",
+                                "/api/products/**",
+                                "/api/categories/**"
+                        ).hasRole("ADMIN") // requires ADMIN role to create,update or delete tabels in db
+                        .anyRequest().denyAll()) // Deny unmatched API requests
                 .httpBasic(basic -> basic.disable()).formLogin(form -> form.disable()).build();
     }
 

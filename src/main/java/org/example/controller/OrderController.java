@@ -1,9 +1,13 @@
 package org.example.controller;
 
+import org.springframework.security.core.Authentication;
+import org.example.dto.CheckoutReceipt;
+import org.example.dto.CheckoutRequest;
 import org.example.model.Order;
 import org.example.model.enums.DeliveryStatus;
 import org.example.model.enums.PaymentStatus;
 import org.example.service.OrderService;
+import org.example.service.CheckoutService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,11 +17,23 @@ import java.util.List;
 @RequestMapping("/api/orders")
 public class OrderController {
     private final OrderService orderService;
+    private final CheckoutService checkoutService;
 
-    public OrderController(OrderService orderService) {
+    public OrderController(OrderService orderService, CheckoutService checkoutService) {
         this.orderService = orderService;
+        this.checkoutService = checkoutService;
     }
 
+    @GetMapping("/my")
+    public List<Order> getOrderForUser(Authentication authentication){
+        String email = authentication.getName();
+        return orderService.getOrdersForUser(email);
+    }
+
+    @PostMapping("/checkout")
+    public CheckoutReceipt checkout(@RequestBody CheckoutRequest request, Authentication authentication) {
+        return checkoutService.checkout(authentication.getName(), request == null ? null : request.items());
+    }
     @GetMapping
     public List<Order> getOrders() {
         return orderService.getAllOrders();

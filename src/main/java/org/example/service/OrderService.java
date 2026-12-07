@@ -25,6 +25,10 @@ public class OrderService {
         return orderRepository.findById(id);
     }
 
+    public List<Order> getOrdersForUser(String email){
+        return orderRepository.findByUser_EmailIgnoreCase(email);
+    }
+
     public List<Order> getOrdersByUser(Long userId) {
         return orderRepository.findAll().stream()
                 .filter(order -> order.getUser() != null && order.getUser().getId().equals(userId))

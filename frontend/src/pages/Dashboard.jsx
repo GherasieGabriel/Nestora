@@ -1,5 +1,10 @@
-import StatCard from '../components/StatCard';
-import { mockUsers, mockOrders, mockProducts, mockAdmins } from '../data/mockData';
+import StatCard from "../components/StatCard";
+import {
+  mockUsers,
+  mockOrders,
+  mockProducts,
+  mockAdmins,
+} from "../data/mockData";
 
 export default function Dashboard() {
   return (
@@ -14,7 +19,11 @@ export default function Dashboard() {
       <section className="stats-grid">
         <StatCard label="Users" value={mockUsers.length} accent="blue" />
         <StatCard label="Orders" value={mockOrders.length} accent="green" />
-        <StatCard label="Products" value={mockProducts.length} accent="purple" />
+        <StatCard
+          label="Products"
+          value={mockProducts.length}
+          accent="purple"
+        />
         <StatCard label="Admins" value={mockAdmins.length} accent="orange" />
       </section>
 
@@ -37,7 +46,9 @@ export default function Dashboard() {
             {mockOrders.map((order) => (
               <li key={order.id}>
                 <span>Order #{order.id}</span>
-                <small>{order.paymentStatus} • {order.deliveryStatus}</small>
+                <small>
+                  {order.paymentStatus} • {order.deliveryStatus}
+                </small>
               </li>
             ))}
           </ul>

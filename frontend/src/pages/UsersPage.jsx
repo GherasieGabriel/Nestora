@@ -1,4 +1,4 @@
-import { mockUsers } from '../data/mockData';
+import { mockUsers } from "../data/mockData";
 
 export default function UsersPage() {
   return (

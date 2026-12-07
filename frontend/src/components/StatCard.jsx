@@ -1,4 +1,4 @@
-export default function StatCard({ label, value, accent = 'blue' }) {
+export default function StatCard({ label, value, accent = "blue" }) {
   return (
     <div className="stat-card">
       <div className={`stat-accent ${accent}`}></div>
