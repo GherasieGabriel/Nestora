@@ -1,6 +1,7 @@
 package org.example.model;
 
 import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.math.BigDecimal;
 
@@ -33,6 +34,7 @@ public class OrderItem {
         this.id = id;
     }
 
+    @JsonIgnore
     public Order getOrder() {
         return order;
     }

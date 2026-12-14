@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { apiRequest } from "../data/api";
 import { mockCategories, mockProducts } from "../data/mockData";
 
-export default function StorePage({ role, onSignOut, onAddToCart, cartCount }) {
+export default function StorePage({ role, onSignOut, onAddToCart, cartCount, favorites = [], onToggleFavorite }) {
   const [products, setProducts] = useState(mockProducts);
   const [categories, setCategories] = useState(mockCategories);
   const [category, setCategory] = useState("all");
@@ -44,6 +44,8 @@ export default function StorePage({ role, onSignOut, onAddToCart, cartCount }) {
         <Link className="cart-button" to="/cart">
           Cart ({cartCount})
         </Link>
+        <Link className="cart-button" to="/favorites">Favorites ({favorites.length})</Link>
+        {role === "client" && <Link className="cart-button" to="/orders">My orders</Link>}
         <label className="store-search">
           <span aria-hidden="true">{String.fromCharCode(8981)}</span>
           <input
@@ -150,6 +152,7 @@ export default function StorePage({ role, onSignOut, onAddToCart, cartCount }) {
                   />
                   <span className="visual-label">NESTORA SELECT</span>
                 </Link>
+                <button type="button" className={`favorite-button ${favorites.some((item) => String(item.id) === String(product.id)) ? "is-favorite" : ""}`} aria-label={`${favorites.some((item) => String(item.id) === String(product.id)) ? "Remove" : "Add"} ${product.name} ${favorites.some((item) => String(item.id) === String(product.id)) ? "from" : "to"} favorites`} aria-pressed={favorites.some((item) => String(item.id) === String(product.id))} onClick={() => onToggleFavorite(product)}>{favorites.some((item) => String(item.id) === String(product.id)) ? "♥" : "♡"}</button>
                 <div className="store-product-info">
                   <span className="product-category">
                     {categories.find(

@@ -60,6 +60,9 @@ export default function CheckoutPage({ cartItems, onOrderPlaced }) {
             <Link className="primary-btn" to="/">
               Continue shopping
             </Link>
+            <Link className="secondary-btn" to={`/orders/${receipt.orderId}`}>
+              View order details
+            </Link>
           </section>
         </main>
       </div>

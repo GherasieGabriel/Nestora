@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { apiRequest } from "../data/api";
 import { mockProducts } from "../data/mockData";
 
-export default function ProductDetailsPage({ onAddToCart, cartCount }) {
+export default function ProductDetailsPage({ onAddToCart, cartCount, favorites = [], onToggleFavorite }) {
   const { productId } = useParams();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -46,6 +46,7 @@ export default function ProductDetailsPage({ onAddToCart, cartCount }) {
         <Link className="cart-button" to="/cart">
           Cart ({cartCount})
         </Link>
+        <Link className="cart-button" to="/orders">My orders</Link>
       </header>
 
       <main className="product-page-main">
@@ -84,6 +85,7 @@ export default function ProductDetailsPage({ onAddToCart, cartCount }) {
                     ? `${product.stock} in stock`
                     : "Currently out of stock"}
                 </p>
+                <button type="button" className={`secondary-btn ${favorites.some((item) => String(item.id) === String(product.id)) ? "is-favorite" : ""}`} aria-pressed={favorites.some((item) => String(item.id) === String(product.id))} onClick={() => onToggleFavorite(product)}>{favorites.some((item) => String(item.id) === String(product.id)) ? "♥ Saved to favorites" : "♡ Add to favorites"}</button>
                 <button
                   type="button"
                   className="primary-btn"

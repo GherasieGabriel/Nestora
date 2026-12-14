@@ -8,11 +8,16 @@ import CreateAccountPage from "./pages/CreateAccountPage";
 import ProductDetailsPage from "./pages/ProductDetailsPage";
 import CartPage from "./pages/CartPage";
 import CheckoutPage from "./pages/CheckoutPage";
+import OrdersPage from "./pages/OrdersPage";
+import FavoritesPage from "./pages/FavoritesPage";
 import "./App.css";
 import { apiRequest } from "./data/api";
 
 function AppRoutes() {
   const [cartItems, setCartItems] = useState([]);
+  const [favorites, setFavorites] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("nestora-favorites") || "[]"); } catch { return []; }
+  });
   const [account, setAccount] = useState(() => {
     try {
       return JSON.parse(sessionStorage.getItem("nestora-account"));
@@ -51,6 +56,15 @@ function AppRoutes() {
   function removeCartItem(productId) {
     setCartItems((items) => items.filter((item) => item.id !== productId));
   }
+  function toggleFavorite(product) {
+    setFavorites((items) => {
+      const next = items.some((item) => String(item.id) === String(product.id))
+        ? items.filter((item) => String(item.id) !== String(product.id))
+        : [...items, product];
+      localStorage.setItem("nestora-favorites", JSON.stringify(next));
+      return next;
+    });
+  }
   const cartCount = cartItems.reduce((count, item) => count + item.quantity, 0);
   async function signOut() {
     if (account?.role !== "guest") {
@@ -77,6 +91,8 @@ function AppRoutes() {
       onSignOut={signOut}
       onAddToCart={addToCart}
       cartCount={cartCount}
+      favorites={favorites}
+      onToggleFavorite={toggleFavorite}
     />
   ) : (
     <Navigate to="/signin" replace />
@@ -105,6 +121,8 @@ function AppRoutes() {
         }
       />
       <Route path="/" element={store} />
+      <Route path="/favorites" element={account ? <FavoritesPage favorites={favorites} onToggleFavorite={toggleFavorite} onAddToCart={addToCart} cartCount={cartCount} /> : <Navigate to="/signin" replace />} />
+      <Route path="/orders" element={account?.role === "client" ? <OrdersPage /> : <Navigate to={account ? "/" : "/signin"} replace />} />
       <Route
         path="/cart"
         element={
@@ -132,6 +150,7 @@ function AppRoutes() {
           )
         }
       />
+      <Route path="/orders/:orderId" element={account?.role === "client" ? <OrdersPage /> : <Navigate to={account ? "/" : "/signin"} replace />} />
       <Route
         path="/products/:productId"
         element={
@@ -139,6 +158,8 @@ function AppRoutes() {
             <ProductDetailsPage
               onAddToCart={addToCart}
               cartCount={cartCount}
+              favorites={favorites}
+              onToggleFavorite={toggleFavorite}
             />
           ) : (
             <Navigate to="/signin" replace />
